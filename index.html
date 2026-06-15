@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARAM & KOUSSAY – 31.08.2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+/* env3.png = background de TOUT le site */
+body {
+  font-family:'Cormorant Garamond',serif;
+  color:#3a2e1e;
+  overflow-x:hidden;
+  /* env3.png derrière tout le site */
+  background: url('env3.png') center top / cover fixed;
+}
+
+:root {
+  --gold: #d4af37;
+  --gold-light: #f0d060;
+  --gold-dark: #a07c10;
+  --cream: #faf6ee;
+  --text-dark: #3a2e1e;
+  --text-medium: #6b5a3e;
+}
+
+/* =====================================================
+   ÉCRAN D'INTRO : env1.png plein écran
+   ===================================================== */
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* env1.png couvre tout l'écran */
+#img-closed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 0.8s ease;
+}
+
+/* env2.png par-dessus, cachée au début */
+#img-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1s ease 0.2s;
+}
+
+/* Overlay sombre subtil + texte "cliquez" */
+#intro-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20,10,0,0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 6vh;
+  z-index: 5;
+  transition: opacity 0.5s ease;
+}
+
+.click-hint {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: rgba(255,250,230,0.92);
+  letter-spacing: 0.35em;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  animation: hint-pulse 2.2s ease-in-out infinite;
+}
+@keyframes hint-pulse { 0%,100%{opacity:0.6;transform:translateY(0)} 50%{opacity:1;transform:translateY(-4px)} }
+
+.click-arrow {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(212,175,55,0.9), transparent);
+  margin: 0.8rem auto 0;
+  animation: arrow-flow 1.8s ease-in-out infinite;
+}
+@keyframes arrow-flow { 0%,100%{opacity:0.4;transform:scaleY(0.8)} 50%{opacity:1;transform:scaleY(1.2)} }
+
+/* Phase 2 : env2.png visible, hint disparaît */
+#intro-screen.opening #img-open { opacity: 1; }
+#intro-screen.opening #intro-overlay { opacity: 0; pointer-events: none; }
+
+/* Phase 3 : tout disparaît, site révélé */
+#intro-screen.gone {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+/* Particules dorées */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1001;
+}
+
+/* =====================================================
+   SITE PRINCIPAL (caché jusqu'à ouverture)
+   ===================================================== */
+#main-site {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+#main-site.visible { opacity: 1; }
+
+/* Overlay global sur env3.png pour lisibilité */
+#main-site::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 250, 238, 0.72);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* =====================================================
+   SECTIONS
+   ===================================================== */
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  position: relative;
+}
+
+.section-inner {
+  text-align: center;
+  max-width: 760px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* Gold divider */
+.gold-line {
+  display: flex; align-items: center; gap: 1rem;
+  max-width: 280px; margin: 1.2rem auto;
+}
+.gold-line::before,.gold-line::after {
+  content:''; flex:1; height:1px;
+  background: linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.gold-sym { color: var(--gold); font-size: 1rem; }
+
+/* Reveal animations */
+.reveal { opacity:0; transform:translateY(30px); transition:opacity 0.9s ease, transform 0.9s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.12s} .d2{transition-delay:.24s} .d3{transition-delay:.36s} .d4{transition-delay:.48s} .d5{transition-delay:.60s}
+
+/* =====================================================
+   SECTION ISLAMIQUE
+   ===================================================== */
+#islamic-section {
+  background: transparent;
+}
+
+.basmala {
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  color: var(--gold);
+  text-shadow: 0 0 35px rgba(212,175,55,0.4), 0 2px 8px rgba(80,50,10,0.2);
+  direction: rtl;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+/* Photo placeholder après basmala */
+.photo-slot {
+  width: 100%;
+  max-width: 480px;
+  margin: 1.8rem auto;
+  aspect-ratio: 4/3;
+  border: 1.5px dashed rgba(212,175,55,0.45);
+  border-radius: 6px;
+  background: rgba(255,253,245,0.5);
+  backdrop-filter: blur(4px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.6rem;
+}
+/* Pour mettre ta photo :
+   <img src="ta-photo.jpg" style="width:100%;max-width:480px;margin:1.8rem auto;display:block;border-radius:6px;box-shadow:0 8px 40px rgba(100,70,20,0.2)"/>
+*/
+.photo-slot span { font-family:'Cormorant Garamond',serif; font-style:italic; color:rgba(160,124,16,0.55); font-size:0.9rem; letter-spacing:.15em; }
+
+.quran-card {
+  background: rgba(255, 253, 245, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 6px;
+  padding: 2.5rem 2.5rem;
+  box-shadow: 0 4px 40px rgba(212,175,55,0.1);
+}
+
+.quran-verse {
+  font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+  color: var(--text-dark);
+  direction: rtl;
+  line-height: 2.3;
+  display: block;
+}
+
+.surah-ref {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--gold-dark);
+  font-size:0.95rem;
+  letter-spacing:.25em;
+  margin-top:1rem;
+  display:block;
+}
+
+/* =====================================================
+   SECTION INVITATION
+   ===================================================== */
+#invitation-section { background: transparent; }
+
+.card-invite {
+  background: rgba(255,253,245,0.82);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(212,175,55,0.35);
+  border-radius: 6px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 8px 60px rgba(100,70,20,0.12);
+  position: relative;
+}
+
+/* Corner ornaments */
+.corner { position:absolute; width:22px; height:22px; border-color:var(--gold); border-style:solid; opacity:0.55; }
+.corner.tl{top:12px;left:12px;border-width:1.5px 0 0 1.5px}
+.corner.tr{top:12px;right:12px;border-width:1.5px 1.5px 0 0}
+.corner.bl{bottom:12px;left:12px;border-width:0 0 1.5px 1.5px}
+.corner.br{bottom:12px;right:12px;border-width:0 1.5px 1.5px 0}
+
+.inv-families {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(1.6rem,4.5vw,2.4rem);
+  color:var(--gold);
+  text-shadow:0 0 20px rgba(212,175,55,0.3);
+  line-height:1.5;
+}
+
+.inv-honor {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.2rem);
+  color:var(--text-medium);
+  line-height:1.9;
+  margin:0.8rem 0;
+}
+
+.inv-names {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,7vw,4rem);
+  font-weight:700;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  letter-spacing:.1em; line-height:1.1;
+}
+
+.inv-amp {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(2rem,6vw,3rem);
+  color:var(--gold); display:block; line-height:1.1;
+}
+
+.inv-date {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.5rem,4vw,2.2rem);
+  color:var(--gold); letter-spacing:.2em;
+}
+
+.inv-time {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic; color:var(--text-medium);
+  font-size:1.1rem; letter-spacing:.15em;
+}
+
+/* =====================================================
+   SECTION VENUE
+   ===================================================== */
+#venue-section { background:transparent; min-height:auto; padding:5rem 2rem; }
+
+.venue-card {
+  background:rgba(255,253,245,0.82);
+  backdrop-filter:blur(10px);
+  border:1.5px solid rgba(212,175,55,0.3);
+  border-radius:6px;
+  padding:3rem 2.5rem;
+  box-shadow:0 8px 60px rgba(100,70,20,0.12);
+}
+
+.venue-icon-anim {
+  font-size:2rem; display:block;
+  animation:float 3s ease-in-out infinite;
+  margin-bottom:.5rem;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.venue-label {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:.9rem; letter-spacing:.4em; color:var(--text-medium);
+  text-transform:uppercase; margin-bottom:.3rem;
+}
+
+.venue-name {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,5vw,2.5rem); font-weight:700;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+
+.venue-addr {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:1.1rem; color:var(--text-medium); margin-bottom:2rem;
+}
+
+.divider {
+  display:flex; align-items:center; gap:1rem;
+  max-width:380px; margin:2rem auto;
+}
+.div-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); animation:shimmer 3s ease-in-out infinite; }
+@keyframes shimmer{0%,100%{opacity:.5}50%{opacity:1}}
+.div-diamond { width:8px;height:8px;background:var(--gold);transform:rotate(45deg); }
+
+.map-wrap {
+  width:100%; max-width:620px; margin:0 auto 2.5rem;
+  border-radius:5px; overflow:hidden;
+  box-shadow:0 8px 40px rgba(100,70,20,0.2);
+  border:1px solid rgba(212,175,55,0.3);
+}
+/* ===== COLLE TON IFRAME GOOGLE MAPS ICI =====
+   Remplace .map-ph par :
+   <iframe src="https://www.google.com/maps/embed?pb=..." width="100%" height="340" style="border:0;" allowfullscreen loading="lazy"></iframe>
+   ============================================= */
+.map-ph {
+  width:100%;height:300px;
+  background:linear-gradient(135deg,#e8d9b8,#d4c090);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;
+}
+.map-ph-txt { font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text-medium);font-size:.95rem;letter-spacing:.1em; }
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));
+  gap:1.2rem; max-width:760px; margin:0 auto;
+}
+.g-card {
+  border-radius:5px; overflow:hidden; aspect-ratio:4/3;
+  box-shadow:0 6px 30px rgba(100,70,20,0.18);
+  border:1px solid rgba(212,175,55,0.25);
+  transition:transform .4s ease,box-shadow .4s ease;
+  cursor:pointer; position:relative;
+}
+.g-card:hover{transform:scale(1.04) translateY(-4px);box-shadow:0 15px 50px rgba(100,70,20,0.28);}
+.g-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.g-card:hover img{transform:scale(1.08);}
+.g-card-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(100,70,20,.3),transparent 60%);opacity:0;transition:opacity .3s;}
+.g-card:hover .g-card-ov{opacity:1;}
+
+/* =====================================================
+   SECTION FINALE
+   ===================================================== */
+#final-section {
+  min-height:60vh; background:transparent;
+  position:relative; overflow:hidden;
+}
+
+#light-canvas { position:absolute;inset:0;pointer-events:none;z-index:1; }
+
+.final-card {
+  background:rgba(30,18,5,0.65);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(212,175,55,0.25);
+  border-radius:6px;
+  padding:3.5rem 2.5rem;
+  box-shadow:0 8px 60px rgba(0,0,0,0.3);
+  position:relative; z-index:2;
+}
+
+.final-msg {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:clamp(1.2rem,3.5vw,1.9rem);
+  color:#fdf8ef; line-height:1.9; letter-spacing:.04em;
+  text-shadow:0 2px 20px rgba(212,175,55,0.2);
+  margin-bottom:1.5rem;
+}
+
+.final-names {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(2rem,6vw,3rem);
+  color:var(--gold); text-shadow:0 0 30px rgba(212,175,55,0.5);
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+  background:rgba(30,18,5,0.88);
+  padding:3rem 1.5rem; text-align:center;
+  position:relative;
+}
+footer::before {
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.footer-names {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(2rem,6vw,3rem);
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 4s ease-in-out infinite;
+}
+.footer-heart{color:var(--gold);font-size:1.2rem;display:block;margin:.7rem 0;animation:beat 2s ease-in-out infinite;}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.25)}60%{transform:scale(1.1)}}
+.footer-date{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(212,175,55,0.65);font-size:1rem;letter-spacing:.35em;}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media(max-width:600px){
+  .quran-card,.card-invite,.venue-card,.final-card{padding:2rem 1.2rem;}
+  .inv-names{font-size:2rem;}
+  .gallery-grid{grid-template-columns:1fr;}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+     INTRO PLEIN ÉCRAN
+     env1.png = enveloppe fermée (toute la page)
+     env2.png = enveloppe ouverte (toute la page, au clic)
+     ===================================================== -->
+<canvas id="particle-canvas"></canvas>
+
+<div id="intro-screen" onclick="openEnvelope()">
+
+  <!-- Enveloppe FERMÉE plein écran -->
+  <img id="img-closed" src="env1.png" alt="Enveloppe fermée"
+       onerror="this.style.display='none'"/>
+
+  <!-- Enveloppe OUVERTE plein écran – apparaît au clic -->
+  <img id="img-open" src="env2.png" alt="Enveloppe ouverte"
+       onerror="this.style.display='none'"/>
+
+  <!-- Hint "cliquez" -->
+  <div id="intro-overlay">
+    <p class="click-hint">✦ Touchez pour ouvrir ✦</p>
+    <div class="click-arrow"></div>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     SITE PRINCIPAL
+     Background global = env3.png (papier papillons)
+     ===================================================== -->
+<div id="main-site">
+
+  <!-- ── SECTION ISLAMIQUE ── -->
+  <section id="islamic-section" class="section">
+    <div class="section-inner">
+
+      <div class="basmala reveal">بسم الله الرحمن الرحيم</div>
+
+      <div class="gold-line reveal d1"><span class="gold-sym">✦</span></div>
+
+      <!-- ESPACE PHOTO – remplace ce bloc plus tard par ton image -->
+       <img src="couplemarie0.png" style="width:100%;max-width:480px;margin:1.8rem auto;display:block;border-radius:6px;"/> 
+     
+        
+     
+
+      <div class="gold-line reveal d2"><span class="gold-sym">✦</span></div>
+
+      <div class="quran-card reveal d3">
+        <span class="quran-verse">
+          وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+        </span>
+        <span class="surah-ref">— سورة الروم : الآية ٢١ —</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── SECTION INVITATION ── -->
+  <section id="invitation-section" class="section">
+    <div class="section-inner">
+      <div class="card-invite reveal">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+
+        <p class="inv-families">La famille Zgolli<br>et la famille Ben Ali</p>
+        <div class="gold-line"><span class="gold-sym">✦</span></div>
+        <p class="inv-honor">ont l'honneur de vous convier à la célébration<br>du mariage de leurs enfants</p>
+        <div style="margin:1.2rem 0;">
+          <p class="inv-names">MARAM</p>
+          <span class="inv-amp">&amp;</span>
+          <p class="inv-names">KOUSSAY</p>
+        </div>
+        <div class="gold-line"><span class="gold-sym">✦</span></div>
+        <p class="inv-honor">et vous prient de bien vouloir les honorer de votre présence</p>
+        <div style="margin-top:1.5rem;">
+          <p class="inv-honor" style="margin-bottom:.2rem;">qui aura lieu le</p>
+          <p class="inv-date">31 · 08 · 2026</p>
+          <p class="inv-time">à partir de 20h00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── SECTION VENUE ── -->
+  <section id="venue-section" class="section">
+    <div class="section-inner">
+      <div class="venue-card reveal">
+        <span class="venue-icon-anim">📍</span>
+        <p class="venue-label">Lieu de la cérémonie</p>
+        <h2 class="venue-name">Salle des fêtes La Cascade</h2>
+        <p class="venue-addr">AFH2 Nabeul</p>
+
+        <div class="divider">
+          <div class="div-line"></div>
+          <div class="div-diamond"></div>
+          <div class="div-line"></div>
+        </div>
+
+        <div class="map-wrap">
+         <iframe 
+  src="https://www.google.com/maps?q=Espace+La+Cascade+Nabeul&output=embed"
+  width="100%" 
+  height="340" 
+  style="border:0;" 
+  allowfullscreen 
+  loading="lazy">
+</iframe>
+             
+          <div class="map-ph">
+            <span style="font-size:2.5rem;">🗺️</span>
+            <p class="map-ph-txt">Carte Google Maps</p>
+            <p class="map-ph-txt" style="font-size:.8rem;opacity:.7;">AFH2 Nabeul – Salle La Cascade</p>
+          </div>
+        </div>
+
+        <div class="divider">
+          <div class="div-line"></div>
+          <div class="div-diamond"></div>
+          <div class="div-diamond" style="margin:0 5px"></div>
+          <div class="div-diamond"></div>
+          <div class="div-line"></div>
+        </div>
+
+        <!-- Gallery image5.jpg -->
+        <div class="gallery-grid">
+          <!-- Remplace image5.jpg par tes vraies photos de la salle -->
+          <div class="g-card">
+            <img src="image5.png" alt="Salle 1" onerror="this.parentElement.style.background='linear-gradient(135deg,#e8d4a8,#d4b060)';this.style.display='none'"/>
+            <div class="g-card-ov"></div>
+          </div>
+         
+         
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── SECTION MESSAGE FINAL ── -->
+  <section id="final-section" class="section">
+    <canvas id="light-canvas"></canvas>
+    <div class="section-inner">
+      <div class="final-card reveal">
+        <div style="color:rgba(212,175,55,0.8);font-size:1.8rem;margin-bottom:1rem;">✦</div>
+        <p class="final-msg">
+          Nous serions heureux de vous compter parmi nous<br>
+          afin de partager ce moment de bonheur.
+        </p>
+        <div class="gold-line" style="max-width:180px;margin:1rem auto;">
+          <span class="gold-sym">♡</span>
+        </div>
+       
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-names">Maram &amp; Koussay</div>
+    <span class="footer-heart">♡</span>
+    <p class="footer-date">31 · 08 · 2026</p>
+  </footer>
+
+</div><!-- end #main-site -->
+
+
+<script>
+/* =====================================================
+   OUVERTURE ENVELOPPE
+   ===================================================== */
+let opened = false;
+
+function openEnvelope() {
+  if (opened) return;
+  opened = true;
+
+  const intro = document.getElementById('intro-screen');
+  const mainSite = document.getElementById('main-site');
+
+  // Phase 1 : montrer env2.png (ouverte) + cacher hint
+  intro.classList.add('opening');
+
+  // Phase 2 : lancer les particules
+  setTimeout(() => spawnParticles(), 300);
+
+  // Phase 3 : révéler le site principal
+  setTimeout(() => {
+    intro.classList.add('gone');
+    mainSite.classList.add('visible');
+    document.body.style.overflow = 'auto';
+  }, 2000);
+}
+
+/* =====================================================
+   PARTICULES DORÉES
+   ===================================================== */
+const pCanvas = document.getElementById('particle-canvas');
+const pCtx = pCanvas.getContext('2d');
+let particles = [];
+
+function resizeP() { pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight; }
+resizeP();
+window.addEventListener('resize', resizeP);
+
+class Particle {
+  constructor() {
+    this.x = window.innerWidth / 2 + (Math.random() - 0.5) * 400;
+    this.y = window.innerHeight * 0.5 + (Math.random() - 0.5) * 200;
+    this.size = Math.random() * 5 + 1.5;
+    this.vx = (Math.random() - 0.5) * 6;
+    this.vy = -(Math.random() * 7 + 2);
+    this.alpha = 1;
+    this.decay = Math.random() * 0.013 + 0.007;
+    this.hue = 35 + Math.random() * 25;
+    this.angle = 0;
+    this.spin = (Math.random() - 0.5) * 0.4;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy; this.vy += 0.07;
+    this.alpha -= this.decay; this.angle += this.spin;
+  }
+  draw() {
+    pCtx.save();
+    pCtx.globalAlpha = Math.max(0, this.alpha);
+    pCtx.translate(this.x, this.y);
+    pCtx.rotate(this.angle);
+    pCtx.fillStyle = `hsl(${this.hue}, 90%, 60%)`;
+    pCtx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      pCtx.lineTo(Math.cos(a) * this.size, Math.sin(a) * this.size);
+      pCtx.lineTo(Math.cos(a + Math.PI / 4) * this.size * 0.38, Math.sin(a + Math.PI / 4) * this.size * 0.38);
+    }
+    pCtx.closePath();
+    pCtx.fill();
+    pCtx.restore();
+  }
+}
+
+function spawnParticles() {
+  for (let i = 0; i < 120; i++) setTimeout(() => particles.push(new Particle()), i * 15);
+}
+
+(function animP() {
+  pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+  particles = particles.filter(p => p.alpha > 0);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animP);
+})();
+
+/* =====================================================
+   ORBES DE LUMIÈRE (section finale)
+   ===================================================== */
+const lCanvas = document.getElementById('light-canvas');
+const lCtx = lCanvas.getContext('2d');
+let orbs = [];
+
+function initOrbs() {
+  const sec = document.getElementById('final-section');
+  lCanvas.width = sec.offsetWidth;
+  lCanvas.height = sec.offsetHeight;
+  orbs = Array.from({ length: 40 }, () => ({
+    x: Math.random() * lCanvas.width,
+    y: Math.random() * lCanvas.height,
+    r: Math.random() * 3 + 1,
+    vx: (Math.random() - 0.5) * 0.5,
+    vy: -(Math.random() * 0.6 + 0.2),
+    alpha: Math.random(),
+    dir: Math.random() > 0.5 ? 1 : -1
+  }));
+}
+
+function animOrbs() {
+  if (!lCanvas.width) return requestAnimationFrame(animOrbs);
+  lCtx.clearRect(0, 0, lCanvas.width, lCanvas.height);
+  orbs.forEach(o => {
+    o.x += o.vx; o.y += o.vy;
+    o.alpha += o.dir * 0.007;
+    if (o.alpha >= 0.7 || o.alpha <= 0) o.dir *= -1;
+    if (o.y < -10) { o.y = lCanvas.height; o.x = Math.random() * lCanvas.width; }
+    lCtx.save();
+    lCtx.globalAlpha = Math.max(0, o.alpha) * 0.65;
+    const g = lCtx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r * 5);
+    g.addColorStop(0, 'rgba(212,175,55,0.95)');
+    g.addColorStop(1, 'rgba(212,175,55,0)');
+    lCtx.fillStyle = g;
+    lCtx.beginPath();
+    lCtx.arc(o.x, o.y, o.r * 5, 0, Math.PI * 2);
+    lCtx.fill();
+    lCtx.restore();
+  });
+  requestAnimationFrame(animOrbs);
+}
+
+const obsF = new IntersectionObserver(e => {
+  if (e[0].isIntersecting) { initOrbs(); animOrbs(); obsF.disconnect(); }
+}, { threshold: 0.1 });
+obsF.observe(document.getElementById('final-section'));
+
+window.addEventListener('resize', () => { if (orbs.length) initOrbs(); });
+
+/* =====================================================
+   SCROLL REVEAL
+   ===================================================== */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+</script>
+</body>
+</html>
