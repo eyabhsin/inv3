@@ -9,12 +9,10 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 
-/* env3.png = background de TOUT le site */
 body {
   font-family:'Cormorant Garamond',serif;
   color:#3a2e1e;
   overflow-x:hidden;
-  /* env3.png derrière tout le site */
   background: url('env3.png') center top / cover fixed;
 }
 
@@ -38,7 +36,6 @@ body {
   overflow: hidden;
 }
 
-/* env1.png couvre tout l'écran */
 #img-closed {
   position: absolute;
   inset: 0;
@@ -46,22 +43,9 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: opacity 0.8s ease;
+  transition: opacity 0.7s ease;
 }
 
-/* env2.png par-dessus, cachée au début */
-#img-open {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0;
-  transition: opacity 1s ease 0.2s;
-}
-
-/* Overlay sombre subtil + texte "cliquez" */
 #intro-overlay {
   position: absolute;
   inset: 0;
@@ -95,27 +79,111 @@ body {
 }
 @keyframes arrow-flow { 0%,100%{opacity:0.4;transform:scaleY(0.8)} 50%{opacity:1;transform:scaleY(1.2)} }
 
-/* Phase 2 : env2.png visible, hint disparaît */
-#intro-screen.opening #img-open { opacity: 1; }
-#intro-screen.opening #intro-overlay { opacity: 0; pointer-events: none; }
-
-/* Phase 3 : tout disparaît, site révélé */
 #intro-screen.gone {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.9s ease;
+  transition: opacity 0.7s ease;
 }
 
-/* Particules dorées */
+/* =====================================================
+   ÉCRAN VIDÉO PLEIN ÉCRAN
+   ===================================================== */
+#video-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #0a0600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+#video-screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#video-screen.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#wedding-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay doré au-dessus de la vidéo */
+#video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.15) 0%,
+    transparent 20%,
+    transparent 70%,
+    rgba(0,0,0,0.5) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Indication scroll en bas de la vidéo */
+#scroll-hint {
+  position: absolute;
+  bottom: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+
+#scroll-hint.visible { opacity: 1; }
+
+.scroll-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: rgba(255,248,220,0.85);
+  letter-spacing: 0.35em;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+  animation: hint-pulse 2.2s ease-in-out infinite;
+}
+
+.scroll-chevron {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-right: 1.5px solid rgba(212,175,55,0.8);
+  border-bottom: 1.5px solid rgba(212,175,55,0.8);
+  transform: rotate(45deg);
+  margin: 0.6rem auto 0;
+  animation: bounce-down 1.6s ease-in-out infinite;
+}
+@keyframes bounce-down {
+  0%,100%{transform:rotate(45deg) translateY(0);opacity:0.5}
+  50%{transform:rotate(45deg) translateY(5px);opacity:1}
+}
+
+/* =====================================================
+   PARTICULES
+   ===================================================== */
 #particle-canvas {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 1001;
+  z-index: 950;
 }
 
 /* =====================================================
-   SITE PRINCIPAL (caché jusqu'à ouverture)
+   SITE PRINCIPAL
    ===================================================== */
 #main-site {
   opacity: 0;
@@ -123,7 +191,6 @@ body {
 }
 #main-site.visible { opacity: 1; }
 
-/* Overlay global sur env3.png pour lisibilité */
 #main-site::before {
   content: '';
   position: fixed;
@@ -153,7 +220,6 @@ body {
   z-index: 2;
 }
 
-/* Gold divider */
 .gold-line {
   display: flex; align-items: center; gap: 1rem;
   max-width: 280px; margin: 1.2rem auto;
@@ -164,7 +230,6 @@ body {
 }
 .gold-sym { color: var(--gold); font-size: 1rem; }
 
-/* Reveal animations */
 .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.9s ease, transform 0.9s ease; }
 .reveal.visible { opacity:1; transform:translateY(0); }
 .d1{transition-delay:.12s} .d2{transition-delay:.24s} .d3{transition-delay:.36s} .d4{transition-delay:.48s} .d5{transition-delay:.60s}
@@ -172,9 +237,7 @@ body {
 /* =====================================================
    SECTION ISLAMIQUE
    ===================================================== */
-#islamic-section {
-  background: transparent;
-}
+#islamic-section { background: transparent; }
 
 .basmala {
   font-size: clamp(2rem, 5.5vw, 3.2rem);
@@ -185,31 +248,12 @@ body {
   margin-bottom: 1rem;
 }
 
-/* Photo placeholder après basmala */
-.photo-slot {
-  width: 100%;
-  max-width: 480px;
-  margin: 1.8rem auto;
-  aspect-ratio: 4/3;
-  border: 1.5px dashed rgba(212,175,55,0.45);
-  border-radius: 6px;
-  background: rgba(255,253,245,0.5);
-  backdrop-filter: blur(4px);
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  gap: 0.6rem;
-}
-/* Pour mettre ta photo :
-   <img src="ta-photo.jpg" style="width:100%;max-width:480px;margin:1.8rem auto;display:block;border-radius:6px;box-shadow:0 8px 40px rgba(100,70,20,0.2)"/>
-*/
-.photo-slot span { font-family:'Cormorant Garamond',serif; font-style:italic; color:rgba(160,124,16,0.55); font-size:0.9rem; letter-spacing:.15em; }
-
 .quran-card {
   background: rgba(255, 253, 245, 0.75);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(212,175,55,0.3);
   border-radius: 6px;
-  padding: 2.5rem 2.5rem;
+  padding: 2.5rem;
   box-shadow: 0 4px 40px rgba(212,175,55,0.1);
 }
 
@@ -246,7 +290,6 @@ body {
   position: relative;
 }
 
-/* Corner ornaments */
 .corner { position:absolute; width:22px; height:22px; border-color:var(--gold); border-style:solid; opacity:0.55; }
 .corner.tl{top:12px;left:12px;border-width:1.5px 0 0 1.5px}
 .corner.tr{top:12px;right:12px;border-width:1.5px 1.5px 0 0}
@@ -350,16 +393,6 @@ body {
   box-shadow:0 8px 40px rgba(100,70,20,0.2);
   border:1px solid rgba(212,175,55,0.3);
 }
-/* ===== COLLE TON IFRAME GOOGLE MAPS ICI =====
-   Remplace .map-ph par :
-   <iframe src="https://www.google.com/maps/embed?pb=..." width="100%" height="340" style="border:0;" allowfullscreen loading="lazy"></iframe>
-   ============================================= */
-.map-ph {
-  width:100%;height:300px;
-  background:linear-gradient(135deg,#e8d9b8,#d4c090);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;
-}
-.map-ph-txt { font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text-medium);font-size:.95rem;letter-spacing:.1em; }
 
 .gallery-grid {
   display:grid;
@@ -436,9 +469,6 @@ footer::before {
 @keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.25)}60%{transform:scale(1.1)}}
 .footer-date{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(212,175,55,0.65);font-size:1rem;letter-spacing:.35em;}
 
-/* =====================================================
-   RESPONSIVE
-   ===================================================== */
 @media(max-width:600px){
   .quran-card,.card-invite,.venue-card,.final-card{padding:2rem 1.2rem;}
   .inv-names{font-size:2rem;}
@@ -449,35 +479,30 @@ footer::before {
 </head>
 <body>
 
-<!-- =====================================================
-     INTRO PLEIN ÉCRAN
-     env1.png = enveloppe fermée (toute la page)
-     env2.png = enveloppe ouverte (toute la page, au clic)
-     ===================================================== -->
+<!-- PARTICULES -->
 <canvas id="particle-canvas"></canvas>
 
-<div id="intro-screen" onclick="openEnvelope()">
-
-  <!-- Enveloppe FERMÉE plein écran -->
-  <img id="img-closed" src="env1.png" alt="Enveloppe fermée"
-       onerror="this.style.display='none'"/>
-
-  <!-- Enveloppe OUVERTE plein écran – apparaît au clic -->
-  <img id="img-open" src="env2.png" alt="Enveloppe ouverte"
-       onerror="this.style.display='none'"/>
-
-  <!-- Hint "cliquez" -->
+<!-- ===== INTRO : env1.png plein écran ===== -->
+<div id="intro-screen" onclick="startVideo()">
+  <img id="img-closed" src="env1.png" alt="Enveloppe"
+       onerror="this.style.background='linear-gradient(135deg,#2a1a05,#5a3a10)';this.style.display='block'"/>
   <div id="intro-overlay">
     <p class="click-hint">✦ Touchez pour ouvrir ✦</p>
     <div class="click-arrow"></div>
   </div>
 </div>
 
+<!-- ===== ÉCRAN VIDÉO plein écran ===== -->
+<div id="video-screen">
+  <video id="wedding-video" src="download.mp4" playsinline muted autoplay></video>
+  <div id="video-overlay"></div>
+  <div id="scroll-hint">
+    <p class="scroll-text">✦ Faites défiler pour découvrir ✦</p>
+    <span class="scroll-chevron"></span>
+  </div>
+</div>
 
-<!-- =====================================================
-     SITE PRINCIPAL
-     Background global = env3.png (papier papillons)
-     ===================================================== -->
+<!-- ===== SITE PRINCIPAL ===== -->
 <div id="main-site">
 
   <!-- ── SECTION ISLAMIQUE ── -->
@@ -485,14 +510,9 @@ footer::before {
     <div class="section-inner">
 
       <div class="basmala reveal">بسم الله الرحمن الرحيم</div>
-
       <div class="gold-line reveal d1"><span class="gold-sym">✦</span></div>
 
-      <!-- ESPACE PHOTO – remplace ce bloc plus tard par ton image -->
-       <img src="couplemarie0.png" style="width:100%;max-width:480px;margin:1.8rem auto;display:block;border-radius:6px;"/> 
-     
-        
-     
+      <img src="couplemarie0.png" style="width:100%;max-width:480px;margin:1.8rem auto;display:block;border-radius:6px;"/>
 
       <div class="gold-line reveal d2"><span class="gold-sym">✦</span></div>
 
@@ -505,7 +525,6 @@ footer::before {
 
     </div>
   </section>
-
 
   <!-- ── SECTION INVITATION ── -->
   <section id="invitation-section" class="section">
@@ -533,7 +552,6 @@ footer::before {
     </div>
   </section>
 
-
   <!-- ── SECTION VENUE ── -->
   <section id="venue-section" class="section">
     <div class="section-inner">
@@ -550,20 +568,14 @@ footer::before {
         </div>
 
         <div class="map-wrap">
-         <iframe 
-  src="https://www.google.com/maps?q=Espace+La+Cascade+Nabeul&output=embed"
-  width="100%" 
-  height="340" 
-  style="border:0;" 
-  allowfullscreen 
-  loading="lazy">
-</iframe>
-             
-          <div class="map-ph">
-            <span style="font-size:2.5rem;">🗺️</span>
-            <p class="map-ph-txt">Carte Google Maps</p>
-            <p class="map-ph-txt" style="font-size:.8rem;opacity:.7;">AFH2 Nabeul – Salle La Cascade</p>
-          </div>
+          <iframe
+            src="https://www.google.com/maps?q=Espace+La+Cascade+Nabeul&output=embed"
+            width="100%"
+            height="340"
+            style="border:0;"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
         </div>
 
         <div class="divider">
@@ -574,20 +586,16 @@ footer::before {
           <div class="div-line"></div>
         </div>
 
-        <!-- Gallery image5.jpg -->
         <div class="gallery-grid">
-          <!-- Remplace image5.jpg par tes vraies photos de la salle -->
           <div class="g-card">
-            <img src="image5.png" alt="Salle 1" onerror="this.parentElement.style.background='linear-gradient(135deg,#e8d4a8,#d4b060)';this.style.display='none'"/>
+            <img src="image5.png" alt="Salle"
+                 onerror="this.parentElement.style.background='linear-gradient(135deg,#e8d4a8,#d4b060)';this.style.display='none'"/>
             <div class="g-card-ov"></div>
           </div>
-         
-         
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- ── SECTION MESSAGE FINAL ── -->
   <section id="final-section" class="section">
@@ -602,11 +610,9 @@ footer::before {
         <div class="gold-line" style="max-width:180px;margin:1rem auto;">
           <span class="gold-sym">♡</span>
         </div>
-       
       </div>
     </div>
   </section>
-
 
   <!-- ── FOOTER ── -->
   <footer>
@@ -620,29 +626,69 @@ footer::before {
 
 <script>
 /* =====================================================
-   OUVERTURE ENVELOPPE
+   ÉTAPE 1 : clic sur env1 → lancer la vidéo
    ===================================================== */
-let opened = false;
+let phase = 'intro'; // intro → video → site
 
-function openEnvelope() {
-  if (opened) return;
-  opened = true;
+function startVideo() {
+  if (phase !== 'intro') return;
+  phase = 'video';
 
-  const intro = document.getElementById('intro-screen');
-  const mainSite = document.getElementById('main-site');
+  const intro      = document.getElementById('intro-screen');
+  const videoScreen = document.getElementById('video-screen');
+  const video      = document.getElementById('wedding-video');
 
-  // Phase 1 : montrer env2.png (ouverte) + cacher hint
-  intro.classList.add('opening');
+  // Particules festives
+  spawnParticles();
 
-  // Phase 2 : lancer les particules
-  setTimeout(() => spawnParticles(), 300);
+  // Cacher intro, montrer vidéo
+  intro.classList.add('gone');
+  videoScreen.classList.add('active');
 
-  // Phase 3 : révéler le site principal
+  // Activer le son + lancer (sans mute en prod, on retire muted)
+  video.muted = false;
+  video.play().catch(() => { video.muted = true; video.play(); });
+
+  // Afficher l'indication de scroll après 2 secondes
   setTimeout(() => {
-    intro.classList.add('gone');
-    mainSite.classList.add('visible');
-    document.body.style.overflow = 'auto';
+    document.getElementById('scroll-hint').classList.add('visible');
   }, 2000);
+
+  // Écouter le scroll pour révéler le site
+  window.addEventListener('scroll', onScrollFromVideo, { passive: true });
+
+  // Optionnel : si la vidéo se termine, révéler automatiquement
+  video.addEventListener('ended', revealSite, { once: true });
+}
+
+/* =====================================================
+   ÉTAPE 2 : scroll depuis la vidéo → révéler le site
+   ===================================================== */
+function onScrollFromVideo() {
+  if (window.scrollY > 60) {
+    window.removeEventListener('scroll', onScrollFromVideo);
+    revealSite();
+  }
+}
+
+function revealSite() {
+  if (phase !== 'video') return;
+  phase = 'site';
+
+  const videoScreen = document.getElementById('video-screen');
+  const mainSite    = document.getElementById('main-site');
+  const video       = document.getElementById('wedding-video');
+
+  // Pause vidéo + disparition
+  video.pause();
+  videoScreen.classList.add('gone');
+
+  // Révéler le site
+  mainSite.classList.add('visible');
+  document.body.style.overflow = 'auto';
+
+  // S'assurer d'être en haut
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 /* =====================================================
